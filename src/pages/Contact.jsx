@@ -96,7 +96,11 @@ export default function Contact() {
 
     setSending(true);
 
-    const apiUrl = import.meta.env.VITE_ENQUIRY_API_URL || '/api/enquiries';
+    const apiUrl =
+      import.meta.env.VITE_ENQUIRY_API_URL ||
+      (import.meta.env.PROD
+        ? 'https://portfolioclassemail-api.onrender.com/api/enquiries'
+        : '/api/enquiries');
     const payload = {
       name,
       email,
