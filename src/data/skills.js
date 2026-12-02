@@ -7,7 +7,7 @@ export const skillCategories = [
     gradient: 'linear-gradient(145deg, #0071e3 0%, #2997ff 55%, #64b5f6 100%)',
     tone: 'dark',
     link: '/achievements#projects',
-    skills: ['React.js', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Responsive Web Design', 'UI Design Implementation', 'Bootstrap', 'Tailwind CSS', 'Nuxt.js'],
+    skills: ['React.js', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Responsive Web Design', 'UI Design Implementation', 'Bootstrap', 'Tailwind CSS', 'Nuxt.js', 'Shopify'],
     description: 'Designing and building responsive, accessible interfaces with clean layouts, consistent typography, and modern UI practices.',
   },
   {
@@ -62,7 +62,7 @@ export const skillCategories = [
     gradient: 'linear-gradient(145deg, #1e3a8a 0%, #1B4DCC 55%, #60a5fa 100%)',
     tone: 'dark',
     link: '/achievements#projects',
-    skills: ['n8n Workflow Automation', 'Unit Testing', 'Debugging & Bug Fixing', 'Software Design', 'Git', 'GitHub', 'Azure Repos', 'Visual Studio', 'VS Code', 'Postman', 'Swagger', 'Figma', 'Agile'],
+    skills: ['n8n Workflow Automation', 'Shopify', 'Unit Testing', 'Debugging & Bug Fixing', 'Software Design', 'Git', 'GitHub', 'Azure Repos', 'Visual Studio', 'VS Code', 'Postman', 'Swagger', 'Figma', 'Agile'],
     description: 'Automating workflows with n8n, validating software with unit tests, resolving defects, and supporting reliable delivery.',
   },
 ];

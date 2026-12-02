@@ -28,6 +28,7 @@ const technologyBrands = [
   { name: 'Amazon Web Services', logo: '/images/logos/aws.svg', tone: 'light-on-dark' },
   { name: 'Docker', logo: '/images/logos/docker.svg' },
   { name: 'Kubernetes', logo: '/images/logos/kubernetes.svg' },
+  { name: 'Shopify', logo: '/images/logos/shopify.svg' },
   { name: 'Microsoft 365', logo: '/images/logos/microsoft-365.svg' },
   { name: 'Google Workspace', logo: '/images/logos/google-workspace.svg', tone: 'wide' },
   { name: 'GitHub', logo: '/images/logos/github.svg', tone: 'light-on-dark' },

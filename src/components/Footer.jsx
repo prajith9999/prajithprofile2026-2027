@@ -51,8 +51,13 @@ export default function Footer() {
             />
             <span className="footer-kicker">Engineering · Cloud · DevOps</span>
             <p className="footer-tagline">
-              {profile.title} specializing in .NET Full Stack, Cloud Engineering, and DevOps.
-              Based in {profile.location}.
+              <span className="footer-tagline-line footer-tagline-line--desktop">
+                {profile.title} specializing in .NET Full Stack, Cloud Engineering, and DevOps.
+              </span>
+              <span className="footer-tagline-line footer-tagline-line--mobile">
+                {profile.title} · .NET Full Stack, Cloud & DevOps.
+              </span>
+              <span className="footer-tagline-line">Based in {profile.location}.</span>
             </p>
           </div>
 

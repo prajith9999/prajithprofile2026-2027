@@ -6,12 +6,19 @@ import { scrollToHash, scrollToHero } from '../utils/scroll';
 import './Header.css';
 
 const navLinks = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/', hash: '#classes', label: 'Classes' },
-  { to: '/experience', label: 'Experience' },
-  { to: '/achievements', hash: '#projects', label: 'Projects' },
-  { to: '/achievements', hash: '#certifications', label: 'Certs' },
+  { to: '/', label: 'Home', icon: 'home' },
+  { to: '/about', label: 'About', icon: 'user' },
+  { to: '/', hash: '#classes', label: 'Classes', icon: 'book' },
+  { to: '/experience', label: 'Experience', icon: 'briefcase' },
+  { to: '/achievements', hash: '#projects', label: 'Projects', icon: 'rocket' },
+  { to: '/achievements', hash: '#certifications', label: 'Certs', icon: 'academic' },
+  { to: '/contact', label: 'Contact', icon: 'envelope' },
+];
+
+const mobileExtraLinks = [
+  { to: '/', hash: '#skills', label: 'Technical Expertise', icon: 'code' },
+  { to: '/', hash: '#classes', label: 'Online Classes', icon: 'book' },
+  { to: '/', hash: '#profile', label: 'About Me', icon: 'user' },
 ];
 
 function isNavLinkActive(link, location) {
@@ -84,46 +91,77 @@ export default function Header() {
             to="/"
             className="header-logo"
             onClick={() => handleNavClick(navLinks[0])}
-            aria-label="PM — Home"
+            aria-label="NW — Home"
           >
-            <span className="header-logo__p">P</span>
-            <span className="header-logo__m">M</span>
+            <span className="header-logo__n">N</span>
+            <span className="header-logo__w">W</span>
           </Link>
 
           <nav
             className={`header-nav ${menuOpen ? 'header-nav--open' : ''}`}
             aria-label="Main navigation"
           >
-            <div className="nav-mobile-tagline">
-              <AppIcon name="mapPin" size={16} />
-              <span>{profile.title} · {profile.location}</span>
-            </div>
-            <ul className="nav-list">
-              {navLinks.map((link) => (
-                <li key={link.label} className="nav-list-item">
-                  <NavLink
-                    to={link.hash ? { pathname: link.to, hash: link.hash } : link.to}
-                    className={() =>
-                      `nav-link ${isNavLinkActive(link, location) ? 'active' : ''}`
-                    }
-                    onClick={() => handleNavClick(link)}
-                  >
-                    {link.label}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-            <div className="nav-mobile-actions">
-              <Link to="/contact" className="nav-mobile-link" onClick={closeMenu}>
-                Contact
-              </Link>
-              <Link
-                to={{ pathname: '/', hash: '#classes' }}
-                className="nav-mobile-link"
-                onClick={closeMenu}
-              >
-                Courses
-              </Link>
+            <div className="nav-mobile-panel">
+              <div className="nav-mobile-top">
+                <div className="nav-mobile-tagline">
+                  <AppIcon name="mapPin" size={15} />
+                  <span>{profile.title} · {profile.location}</span>
+                </div>
+                <button
+                  type="button"
+                  className="nav-mobile-close"
+                  onClick={closeMenu}
+                  aria-label="Close menu"
+                >
+                  <span className="nav-mobile-close-x" aria-hidden="true" />
+                </button>
+              </div>
+
+              <ul className="nav-list">
+                {navLinks.map((link) => (
+                  <li key={link.label} className="nav-list-item">
+                    <NavLink
+                      to={link.hash ? { pathname: link.to, hash: link.hash } : link.to}
+                      className={() =>
+                        `nav-link ${isNavLinkActive(link, location) ? 'active' : ''}`
+                      }
+                      onClick={() => handleNavClick(link)}
+                    >
+                      <AppIcon name={link.icon} size={17} className="nav-link-icon" />
+                      <span>{link.label}</span>
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="nav-mobile-section">
+                <p className="nav-mobile-section-label">Explore</p>
+                <ul className="nav-mobile-extra">
+                  {mobileExtraLinks.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        to={{ pathname: link.to, hash: link.hash }}
+                        className="nav-mobile-link"
+                        onClick={() => handleNavClick(link)}
+                      >
+                        <AppIcon name={link.icon} size={16} />
+                        <span>{link.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="nav-mobile-actions">
+                <a href={`mailto:${profile.email}`} className="nav-mobile-meta">
+                  <AppIcon name="envelope" size={15} />
+                  <span>{profile.email}</span>
+                </a>
+                <a href={`tel:${profile.phone.replace(/\s/g, '')}`} className="nav-mobile-meta">
+                  <AppIcon name="phone" size={15} />
+                  <span>{profile.phone}</span>
+                </a>
+              </div>
             </div>
           </nav>
 
