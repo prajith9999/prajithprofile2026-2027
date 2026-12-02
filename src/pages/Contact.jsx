@@ -5,6 +5,10 @@ import './Contact.css';
 
 const NAME_MAX = 50;
 const NAME_MIN = 2;
+const EMAIL_MAX = 100;
+const EMAIL_MIN = 5;
+const MESSAGE_MAX = 1000;
+const MESSAGE_MIN = 20;
 
 const SUBJECT_LABELS = {
   job: 'Job Opportunity',
@@ -54,29 +58,54 @@ export default function Contact() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    let next = value;
+    if (name === 'name') next = formatFullName(value);
+    if (name === 'email') next = value.trimStart().slice(0, EMAIL_MAX);
+    if (name === 'message') next = value.slice(0, MESSAGE_MAX);
     setFormData({
       ...formData,
-      [name]: name === 'name' ? formatFullName(value) : value,
+      [name]: next,
     });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (name.length < NAME_MIN || name.length > NAME_MAX) {
+      setError(`Full name must be ${NAME_MIN}–${NAME_MAX} characters.`);
+      return;
+    }
+    if (email.length < EMAIL_MIN || email.length > EMAIL_MAX) {
+      setError(`Email must be ${EMAIL_MIN}–${EMAIL_MAX} characters.`);
+      return;
+    }
+    if (message.length < MESSAGE_MIN || message.length > MESSAGE_MAX) {
+      setError(`Message must be ${MESSAGE_MIN}–${MESSAGE_MAX} characters.`);
+      return;
+    }
+
+    if (!formData.subject) {
+      setError('Please select a subject.');
+      return;
+    }
+
     setSending(true);
 
-    const topic = SUBJECT_LABELS[formData.subject] || formData.subject;
+    const apiUrl = import.meta.env.VITE_ENQUIRY_API_URL || '/api/enquiries';
     const payload = {
-      name: formData.name.trim(),
-      email: formData.email.trim(),
-      _replyto: formData.email.trim(),
-      _subject: `Portfolio Contact: ${topic}`,
-      topic,
-      message: formData.message.trim(),
+      name,
+      email,
+      subject: formData.subject,
+      message,
     };
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -86,7 +115,7 @@ export default function Contact() {
       });
 
       if (!response.ok) {
-        throw new Error('Unable to send email');
+        throw new Error('Unable to submit enquiry');
       }
 
       setSubmitted(true);
@@ -97,7 +126,7 @@ export default function Contact() {
       window.location.href = buildMailto(formData);
       setSubmitted(true);
       setFormData({ name: '', email: '', subject: '', message: '' });
-      setError('Opened your email app as a backup — please press Send there.');
+      setError('API unavailable — opened your email app as a backup. Please press Send there.');
       setTimeout(() => {
         setSubmitted(false);
         setError('');
@@ -164,7 +193,7 @@ export default function Contact() {
             <h3>Send a Message</h3>
             {submitted && (
               <div className="form-success">
-                Thank you! Your message is on its way to {profile.email}.
+                Thank you! Your enquiry was submitted and is visible on the admin dashboard.
               </div>
             )}
             {error && <div className="form-error">{error}</div>}
@@ -184,7 +213,6 @@ export default function Contact() {
                 spellCheck="false"
                 pattern="[A-Za-z][A-Za-z\s'-]{1,48}"
                 title="Use normal name words, letters only (2–50 characters)"
-                placeholder="e.g. John Smith"
               />
               <span className="form-hint" aria-live="polite">
                 {formData.name.trim().length}/{NAME_MAX} · Normal case words
@@ -199,9 +227,13 @@ export default function Contact() {
                 value={formData.email}
                 onChange={handleChange}
                 required
+                minLength={EMAIL_MIN}
+                maxLength={EMAIL_MAX}
                 autoComplete="email"
-                placeholder="your@email.com"
               />
+              <span className="form-hint" aria-live="polite">
+                {formData.email.length}/{EMAIL_MAX}
+              </span>
             </div>
             <div className="form-group">
               <label htmlFor="subject">Subject</label>
@@ -212,7 +244,7 @@ export default function Contact() {
                 onChange={handleChange}
                 required
               >
-                <option value="">Select a topic</option>
+                <option value=""></option>
                 <option value="job">Job Opportunity</option>
                 <option value="collaboration">Collaboration</option>
                 <option value="freelance">Freelance Project</option>
@@ -229,9 +261,12 @@ export default function Contact() {
                 onChange={handleChange}
                 required
                 rows="5"
-                maxLength={2000}
-                placeholder="Tell me about the opportunity..."
+                minLength={MESSAGE_MIN}
+                maxLength={MESSAGE_MAX}
               />
+              <span className="form-hint" aria-live="polite">
+                {formData.message.length}/{MESSAGE_MAX} · Min {MESSAGE_MIN} characters
+              </span>
             </div>
             <button type="submit" className="btn btn-primary form-submit" disabled={sending}>
               {sending ? 'Sending…' : 'Send Message'}
