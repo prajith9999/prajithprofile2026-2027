@@ -9,7 +9,7 @@ export const profile = {
   github: 'https://github.com/prajith96ns',
   instagram: 'https://www.instagram.com/prajith_sivan__/',
   address: 'Barwa, Doha, Qatar 91477',
-  workPermit: 'Qatari — transferable',
+  workPermit: 'Transferable',
   placeOfBirth: 'Kerala, India',
   nationality: 'Indian',
 };

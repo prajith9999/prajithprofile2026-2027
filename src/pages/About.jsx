@@ -78,7 +78,7 @@ export default function About() {
             {[
               { label: 'Nationality', value: profile.nationality },
               { label: 'Place of Birth', value: profile.placeOfBirth },
-              { label: 'Work Permit', value: profile.workPermit },
+              { label: 'Work Visa', value: profile.workPermit },
               { label: 'Location', value: profile.location },
             ].map((item) => (
               <div key={item.label} className="personal-card">

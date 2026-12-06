@@ -267,7 +267,7 @@ export default function Home() {
               <span className="snippet-val">{profile.location}</span>
             </div>
             <div className="snippet-row">
-              <span className="snippet-key">Work Permit</span>
+              <span className="snippet-key">Work Visa</span>
               <span className="snippet-val">{profile.workPermit}</span>
             </div>
             <div className="snippet-row">
@@ -291,7 +291,7 @@ export default function Home() {
               {[
                 ['Nationality', profile.nationality],
                 ['Place of Birth', profile.placeOfBirth],
-                ['Work Permit', profile.workPermit],
+                ['Work Visa', profile.workPermit],
                 ['Location', profile.location],
               ].map(([label, value]) => (
                 <div className="landing-personal-item" key={label}>

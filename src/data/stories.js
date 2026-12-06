@@ -7,7 +7,7 @@ export const stories = [
     title: 'Professional Profile',
     image: images.profile,
     theme: 'navy',
-    text: 'Junior Forward Deployed Software Engineer based in Doha, Qatar. Work permit: Qatari — transferable. I bring a professional, client-ready presence to every enterprise engagement — from requirements to production delivery.',
+    text: 'Junior Forward Deployed Software Engineer based in Doha, Qatar. Work visa: transferable. I bring a professional, client-ready presence to every enterprise engagement — from requirements to production delivery.',
   },
   {
     id: 2,
