@@ -466,76 +466,81 @@ h2 { font-size: clamp(1.65rem, 3.2vw, 2.3rem); }
   .home-page .hero-apple-cta { width: 100%; }
 }
 
-/* Technology brand shelf for the expertise section. */
-.skills-section .technology-brand-shell {
+/* Technology brand shelf (Home Core Stack + Experience tools). */
+.technology-brand-shell {
   width: min(100% - 3rem, 1320px);
   margin: clamp(3rem, 6vw, 5rem) auto clamp(3.5rem, 7vw, 6rem);
 }
 
-.skills-section .technology-brand-grid {
+.technology-brand-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(.75rem, 1.4vw, 1.25rem);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(.65rem, 1.2vw, 1rem);
   overflow: hidden;
   background: transparent;
 }
 
-.skills-section .technology-brand {
+.technology-brand {
   display: flex;
   align-items: center;
-  gap: .9rem;
+  gap: .75rem;
   min-width: 0;
-  min-height: 92px;
-  padding: 1.25rem;
+  min-height: 88px;
+  padding: 1.1rem;
   color: #fff;
-  background: #0b0b0c;
+  background: #141416;
 }
 
-.skills-section .technology-brand-mark {
+.technology-brand-mark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  flex: 0 0 2.5rem;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: 0 0 2.65rem;
   color: #fff;
   background: transparent;
 }
 
-.skills-section .technology-brand-mark img {
+.technology-brand-mark img {
   display: block;
-  width: 2.15rem;
-  height: 2.15rem;
+  width: 2.35rem;
+  height: 2.35rem;
   object-fit: contain;
+  filter: brightness(1.2) contrast(1.08) saturate(1.15);
 }
 
-.skills-section .technology-brand-mark img.technology-logo--light-on-dark {
-  filter: brightness(0) invert(1);
+.technology-brand-mark img.technology-logo--light-on-dark {
+  filter: brightness(0) invert(1) brightness(1.15);
 }
 
-.skills-section .technology-brand-mark img.technology-logo--wide {
-  width: 3.4rem;
+.technology-brand-mark img.technology-logo--wide {
+  width: 3.5rem;
 }
 
-.skills-section .technology-brand-name {
+.technology-brand-name {
   min-width: 0;
-  color: rgba(255,255,255,.78);
-  font-size: .72rem;
+  color: rgba(255,255,255,.92);
+  font-size: .7rem;
   font-weight: 600;
   line-height: 1.3;
 }
 
+@media (max-width: 1200px) {
+  .technology-brand-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
 @media (max-width: 1050px) {
-  .skills-section .technology-brand-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .technology-brand-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (max-width: 700px) {
-  .skills-section .technology-brand-shell {
+  .technology-brand-shell {
     width: min(100% - 2rem, 1320px);
     overflow: visible;
   }
 
-  .skills-section .technology-brand-grid {
+  .technology-brand-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
@@ -543,7 +548,7 @@ h2 { font-size: clamp(1.65rem, 3.2vw, 2.3rem); }
     gap: 0.65rem;
   }
 
-  .skills-section .technology-brand {
+  .technology-brand {
     flex: none;
     min-width: 0;
     min-height: 78px;

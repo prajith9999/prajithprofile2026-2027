@@ -9,6 +9,7 @@ import { onlineClasses } from '../data/classes';
 import { images } from '../data/images';
 import { insightCards, prefooterHeadline } from '../data/insights';
 import { education } from '../data/experience';
+import { technologyBrands } from '../data/technologies';
 import pencilArtCutout from '../assets/Boy Sharpening a Giant Pencil-cutout.png';
 import './Home.css';
 import '../styles/home-layout.css';
@@ -18,29 +19,6 @@ const landingStrengths = [
   { title: 'Agile Delivery', desc: 'Experienced in Agile environments with cross-functional team collaboration.' },
   { title: 'Automation First', desc: 'CI/CD pipelines, IaC with Terraform, and infrastructure automation expertise.' },
   { title: 'Ownership Mindset', desc: 'Results-driven professional focused on reliable production systems and performance.' },
-];
-
-const technologyBrands = [
-  { name: '.NET', logo: '/images/logos/dotnet.svg' },
-  { name: 'React', logo: '/images/logos/react.svg' },
-  { name: 'SQL Server', logo: '/images/logos/sql-server.svg' },
-  { name: 'Microsoft Azure', logo: '/images/logos/azure.svg' },
-  { name: 'Amazon Web Services', logo: '/images/logos/aws.svg', tone: 'light-on-dark' },
-  { name: 'Docker', logo: '/images/logos/docker.svg' },
-  { name: 'Kubernetes', logo: '/images/logos/kubernetes.svg' },
-  { name: 'Shopify', logo: '/images/logos/shopify.svg' },
-  { name: 'Microsoft 365', logo: '/images/logos/microsoft-365.svg' },
-  { name: 'Google Workspace', logo: '/images/logos/google-workspace.svg', tone: 'wide' },
-  { name: 'GitHub', logo: '/images/logos/github.svg', tone: 'light-on-dark' },
-  { name: 'Terraform', logo: '/images/logos/terraform.svg' },
-  { name: 'Linux', logo: '/images/logos/linux.svg' },
-  { name: 'Windows Server', logo: '/images/logos/windows.svg' },
-  { name: 'C#', logo: '/images/logos/csharp.svg' },
-  { name: 'JavaScript', logo: '/images/logos/javascript.svg' },
-  { name: 'HTML5', logo: '/images/logos/html5.svg' },
-  { name: 'CSS3', logo: '/images/logos/css3.svg' },
-  { name: 'Postman', logo: '/images/logos/postman.svg' },
-  { name: 'Git', logo: '/images/logos/git.svg' },
 ];
 
 export default function Home() {
@@ -193,8 +171,8 @@ export default function Home() {
                 Technical Expertise
               </h2>
               <p className="section-subtitle skills-header-item skills-subtitle">
-                Structured capabilities across frontend, backend, cloud, DevOps,
-                and infrastructure — engineered for enterprise delivery.
+                Full build-deploy-operate stack for a {profile.title} — frontend, backend,
+                cloud, CI/CD, containers, and production tooling.
               </p>
             </div>
           </div>

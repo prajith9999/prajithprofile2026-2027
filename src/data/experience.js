@@ -1,20 +1,18 @@
 export const experience = [
   {
     id: 1,
-    title: 'Software Architect',
-    company: 'CABTECH',
+    title: 'Junior Forward Deployed Software Engineer',
+    company: 'CABTECH & Group Companies',
     location: 'Doha, Qatar',
-    period: 'Mar 2026 – Present',
+    period: 'Nov 2025 – Present',
     type: 'Full-Time',
-    tagline: 'Enterprise systems at scale',
+    tagline: 'Embedded engineer across four businesses',
     gradient: 'linear-gradient(160deg, #0071e3 0%, #1d4ed8 45%, #0f172a 100%)',
     highlights: [
-      'Designed and developed full-stack web applications using ASP.NET Core, C#, React.js, and MSSQL.',
-      'Built and maintained REST APIs for frontend and third-party integrations.',
-      'Deployed and maintained applications on Azure and AWS cloud environments.',
-      'Configured and managed CI/CD pipelines for automated build and deployment.',
-      'Converted Figma designs into production-ready frontend components.',
-      'Improved application performance, reliability, and security across environments.',
+      'Work embedded with four companies designing, building, deploying, and supporting software end to end with ASP.NET Core, C#, React.js, and SQL Server.',
+      'Delivered live e-commerce applications and inventory management with catalogues, checkout, tracking, and role-based admin access.',
+      'Own Azure and AWS hosting, deployments, storage, databases, and servers; manage releases with GitHub and Azure DevOps CI/CD.',
+      'Administer domains, DNS, SSL, SPF/DKIM/DMARC, Google Workspace, and Microsoft 365 across all companies.',
     ],
   },
   {

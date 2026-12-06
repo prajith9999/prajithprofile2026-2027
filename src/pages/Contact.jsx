@@ -158,7 +158,7 @@ export default function Contact() {
           <div className="contact-info">
             <h2 className="section-title">Let's Connect</h2>
             <p className="contact-text">
-              Based in {profile.location} with a Qatari work permit. Available for
+              Based in {profile.location}. Work permit: {profile.workPermit}. Available for
               full-time roles in software engineering, cloud, and DevOps.
             </p>
 
@@ -167,6 +167,7 @@ export default function Contact() {
                 { icon: 'envelope', label: 'Email', value: profile.email, href: `mailto:${profile.email}` },
                 { icon: 'phone', label: 'Phone', value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}` },
                 { icon: 'briefcase', label: 'LinkedIn', value: 'prajith-ns-b3b202190', href: profile.linkedin, external: true },
+                { icon: 'shield', label: 'Work Permit', value: profile.workPermit },
                 { icon: 'mapPin', label: 'Address', value: profile.address },
               ].map((item) => (
                 <div key={item.label} className="contact-detail box">

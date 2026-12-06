@@ -1,4 +1,5 @@
 import { experience } from '../data/experience';
+import { profile } from '../data/profile';
 import './Experience.css';
 
 export default function Experience() {
@@ -9,8 +10,8 @@ export default function Experience() {
           <span className="experience-intro-label">Career</span>
           <h1>Professional Experience</h1>
           <p>
-            Engineering secure applications, cloud platforms, and reliable infrastructure
-            across enterprise environments.
+            {profile.title} engineering secure applications, cloud platforms, and reliable
+            infrastructure across enterprise environments.
           </p>
         </div>
       </section>

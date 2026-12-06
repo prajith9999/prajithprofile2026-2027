@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Prajith NS',
-  title: 'Software Engineer',
+  title: 'Junior Forward Deployed Software Engineer',
   tagline: '.NET Full Stack · Cloud · DevOps',
   location: 'Doha, Qatar',
   email: 'prajith96ns@gmail.com',
@@ -9,23 +9,23 @@ export const profile = {
   github: 'https://github.com/prajith96ns',
   instagram: 'https://www.instagram.com/prajith_sivan__/',
   address: 'Barwa, Doha, Qatar 91477',
-  workPermit: 'Qatari',
+  workPermit: 'Qatari — transferable',
   placeOfBirth: 'Kerala, India',
   nationality: 'Indian',
 };
 
 export const summary = [
-  'Software Engineer with 4+ years of overall IT experience, including 1 year as a Cloud Engineering Intern/Trainee. Experienced in .NET Full Stack Development, Cloud Computing, DevOps Engineering, System Administration, and Network Engineering.',
-  'Skilled in designing, developing, and maintaining secure, scalable, and high-performance applications using C#, ASP.NET Core, .NET, React, and SQL Server. Strong experience in building RESTful APIs, database management, and enterprise application development while leveraging Microsoft Azure and AWS.',
-  'Proficient in implementing CI/CD pipelines using Azure DevOps and GitHub Actions, containerization with Docker, orchestration using Kubernetes, and Infrastructure as Code with Terraform.',
-  'Experienced in Microsoft 365 and Google Workspace administration, domain and DNS management, n8n workflow automation, software design, unit testing, troubleshooting, and systematic bug fixing.',
+  'Junior Forward Deployed Software Engineer with 4+ years of experience taking software from requirements to development, deployment, and day-to-day support alongside business users.',
+  'At CABTECH & Group Companies, embedded with four businesses owning technology end to end — e-commerce, inventory software, corporate sites, and Azure/AWS hosting, CI/CD, domains, and email infrastructure.',
+  'Skilled in C#, ASP.NET Core, React, SQL Server, Docker, Kubernetes, Terraform, Ansible, Azure DevOps, and GitHub Actions for secure, production-ready delivery.',
+  'Experienced in Linux and Windows Server administration, networking, DNS, SSL, SPF/DKIM/DMARC, Microsoft 365, and Google Workspace.',
 ];
 
 export const stats = [
   { label: 'Years of Experience', value: '4+', count: 4, suffix: '+' },
   { label: 'Companies Worked', value: '4', count: 4, suffix: '' },
-  { label: 'Technologies', value: '30+', count: 30, suffix: '+' },
-  { label: 'Current Role', value: 'Software Engineer' },
+  { label: 'Technologies', value: '25+', count: 25, suffix: '+' },
+  { label: 'Current Role', value: 'Junior Forward Deployed Software Engineer' },
 ];
 
 export const expertise = [

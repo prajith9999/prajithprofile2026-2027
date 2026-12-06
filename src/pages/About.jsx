@@ -20,7 +20,7 @@ export default function About() {
         <div className="container">
           <h1 className="page-title split-text" data-split="lines" data-split-on="load">My Story</h1>
           <p className="page-description">
-            Software Engineer based in {profile.location} — a journey through development,
+            {profile.title} based in {profile.location} — a journey through development,
             cloud engineering, and enterprise IT delivery.
           </p>
         </div>
